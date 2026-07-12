@@ -3,7 +3,80 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jogo de detetive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Não Fui Eu! | Jogo de Detetive</title>
   </head>
-  <body></body>
+  <body>
+    <main class="demo">
+      <div class="tag">CASO Nº 07 — ARQUIVO EM ABERTO</div>
+      <h1>Não Fui Eu!</h1>
+      <h2>Jogo investigativo</h2>
+      <p>
+        Este é apenas o fundo do <code>&lt;body&gt;</code>, aplicado com CSS
+        puro — nenhuma imagem foi usada. Redimensione a janela para ver o
+        comportamento responsivo.
+      </p>
+      <div class="actions">
+        <button id="open-investigation">Abrir investigação</button>
+        <button id="settings">Configurações</button>
+      </div>
+    </main>
+
+    <dialog id="config-modal" class="modal">
+      <div class="modal-container">
+        <button id="fechar-config" aria-label="Fechar configurações">
+          &times;
+        </button>
+        <h1>Configurações</h1>
+
+        <div class="config-options">
+          <section class="config-group">
+            <span class="label">Jogadores</span>
+            <div class="input-control">
+              <button class="button-action" id="menos-jogadores" type="button">
+                -
+              </button>
+              <span id="jogadores-count" class="counter-value">1</span>
+              <button class="button-action" id="mais-jogadores" type="button">
+                +
+              </button>
+            </div>
+          </section>
+
+          <section class="config-group">
+            <span class="label">Assassinos</span>
+            <div class="input-control">
+              <button class="button-action" id="menos-assasinos" type="button">
+                -
+              </button>
+              <span id="assasinos-count" class="counter-value">1</span>
+              <button class="button-action" id="mais-assasinos" type="button">
+                +
+              </button>
+            </div>
+          </section>
+
+          <section class="config-group">
+            <span class="label">Detetives</span>
+            <div class="input-control">
+              <button class="button-action" id="menos-detetives" type="button">
+                -
+              </button>
+              <span id="detetives-count" class="counter-value">1</span>
+              <button class="button-action" id="mais-detetives" type="button">
+                +
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
 </html>

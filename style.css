@@ -1,0 +1,341 @@
+:root {
+  --ink: #120f0d;
+  --charcoal: #1c1815;
+  --kraft: #2e2620;
+  --amber: #c99b3f;
+  --blood: #7a2424;
+  --fog: #050504;
+  --paper: #d8cfba;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--ink);
+  color: var(--paper);
+  font-family: "IBM Plex Sans", sans-serif;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image:
+    radial-gradient(
+      ellipse 120% 90% at 50% 20%,
+      transparent 35%,
+      rgba(5, 5, 4, 0.55) 75%,
+      rgba(5, 5, 4, 0.9) 100%
+    ),
+    repeating-conic-gradient(
+      from 45deg,
+      rgba(255, 255, 255, 0.025) 0deg 90deg,
+      rgba(0, 0, 0, 0.03) 90deg 180deg
+    ),
+    repeating-linear-gradient(
+      112deg,
+      rgba(122, 36, 36, 0.07) 0px,
+      rgba(122, 36, 36, 0.07) 1px,
+      transparent 1px,
+      transparent 220px
+    ),
+    repeating-linear-gradient(
+      68deg,
+      rgba(122, 36, 36, 0.05) 0px,
+      rgba(122, 36, 36, 0.05) 1px,
+      transparent 1px,
+      transparent 260px
+    ),
+    radial-gradient(circle at 15% 80%, rgba(46, 38, 32, 0.5), transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(46, 38, 32, 0.4), transparent 45%),
+    radial-gradient(
+      ellipse 55% 45% at 30% -5%,
+      rgba(201, 155, 63, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(var(--ink), var(--charcoal));
+
+  background-size:
+    100% 100%,
+    3px 3px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-repeat:
+    no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat;
+  background-attachment:
+    fixed, scroll, fixed, fixed, fixed, fixed, fixed, fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    ellipse 55% 45% at 30% -5%,
+    rgba(201, 155, 63, 0.22),
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  animation: lamp-flicker 6s ease-in-out infinite;
+}
+
+@keyframes lamp-flicker {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  45% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-attachment:
+      scroll, scroll, scroll, scroll, scroll, scroll, scroll, scroll;
+  }
+}
+
+/* --------- Conteúdo principal --------- */
+.demo {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.demo .tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--amber);
+  opacity: 0.85;
+}
+
+.demo h1,
+.demo h2 {
+  font-family: "Special Elite", cursive;
+  line-height: 1.25;
+  margin: 0.6em 0 0.4em;
+  color: var(--paper);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.demo h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+.demo h2 {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+}
+.demo p {
+  font-size: 0.95rem;
+  color: #b8ad98;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.demo button {
+  padding: 0.8em 1.8em;
+  background: transparent;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.demo button:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* --------- Novo Estilo do Modal com <dialog> --------- */
+dialog.modal {
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100vh;
+  position: fixed;
+  inset: 0;
+  display: none; /* O navegador lida com isso via showModal() */
+  justify-content: center;
+  align-items: center;
+}
+
+dialog.modal[open] {
+  display: flex;
+}
+
+/* Pseudo-elemento nativo para o fundo escurecido */
+dialog.modal::backdrop {
+  background: rgba(5, 5, 4, 0.85);
+  backdrop-filter: blur(2px);
+}
+
+.modal-container {
+  background-color: var(--ink);
+  padding: 2.5rem 2rem 2rem;
+  border: 1px solid var(--amber);
+  border-radius: 2px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  max-width: 420px;
+  width: 90%;
+  position: relative;
+  animation: modal-fade-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-container h1 {
+  font-family: "Special Elite", cursive;
+  text-align: center;
+  margin-top: 0;
+  color: var(--paper);
+  font-size: 1.8rem;
+}
+
+/* Estrutura interna dos seletores */
+.config-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.config-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.config-group .label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  color: #b8ad98;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-control {
+  width: 100%;
+  border: 1px solid rgba(201, 155, 63, 0.5);
+  border-radius: 2px;
+  background-color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.input-control:focus-within {
+  border-color: var(--amber);
+}
+
+.counter-value {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+.button-action {
+  padding: 0.6em 1.2em;
+  background-color: transparent;
+  color: var(--amber);
+  border: none;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 1.2rem;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button-action:hover {
+  background-color: rgba(201, 155, 63, 0.1);
+}
+
+#fechar-config {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: var(--amber);
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+#fechar-config:hover {
+  opacity: 1;
+}
+
+/* Acessibilidade */
+.demo button:focus-visible,
+.button-action:focus-visible,
+#fechar-config:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
