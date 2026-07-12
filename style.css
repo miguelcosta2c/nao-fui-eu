@@ -332,10 +332,211 @@ dialog.modal::backdrop {
   opacity: 1;
 }
 
+#fechar-investigacao {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: var(--amber);
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+#fechar-investigacao:hover {
+  opacity: 1;
+}
+
+/* --------- Modal de Investigação --------- */
+.investigation-container {
+  max-width: 480px;
+  text-align: center;
+}
+
+.case-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--blood);
+  margin: -0.8em 0 1.5em;
+  font-weight: 400;
+}
+
+.participant-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  color: #b8ad98;
+  margin-bottom: 0.5rem;
+}
+
+.participant-name {
+  font-family: "Special Elite", cursive;
+  font-size: 1.8rem;
+  color: var(--paper);
+  margin: 0.5em 0 1.2em;
+}
+
+.participant-role {
+  font-family: "Special Elite", cursive;
+  font-size: 2.2rem;
+  padding: 0.6em 0;
+  margin-bottom: 1em;
+  border-top: 1px solid rgba(201, 155, 63, 0.3);
+  border-bottom: 1px solid rgba(201, 155, 63, 0.3);
+  animation: reveal-fade 0.3s ease-out;
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.role-assassino { color: var(--blood); }
+.role-detetive  { color: var(--amber); }
+.role-vítima    { color: #b8ad98; }
+
+.investigation-actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-investigation {
+  padding: 0.7em 1.6em;
+  background: transparent;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-investigation:hover:not(:disabled) {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.btn-investigation:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.investigation-end {
+  text-align: center;
+  padding: 1.5em 0;
+}
+
+.investigation-end p {
+  font-family: "Special Elite", cursive;
+  font-size: 1.2rem;
+  color: var(--paper);
+  margin: 0.4em 0;
+}
+
+.investigation-end .btn-investigation {
+  margin-top: 1.5em;
+}
+
+/* --------- Modal de Ajuda --------- */
+.help-container {
+  max-width: 520px;
+  max-height: min(80vh, 600px);
+  overflow-y: auto;
+  text-align: left;
+}
+
+.help-content {
+  margin-top: 1.2rem;
+  overflow-wrap: break-word;
+}
+
+.help-content .help-lead {
+  font-family: "Special Elite", cursive;
+  font-size: 1.1rem;
+  color: var(--amber);
+  margin-bottom: 1em;
+  line-height: 1.4;
+}
+
+.help-content p {
+  font-size: 0.9rem;
+  color: #b8ad98;
+  line-height: 1.7;
+  margin: 0.6em 0;
+}
+
+.help-content h3 {
+  font-family: "Special Elite", cursive;
+  font-size: 1.1rem;
+  color: var(--paper);
+  margin: 1.2em 0 0.4em;
+  border-bottom: 1px solid rgba(201, 155, 63, 0.2);
+  padding-bottom: 0.3em;
+}
+
+.role-name {
+  color: var(--paper);
+}
+
+.role-name--assassino {
+  color: var(--blood);
+}
+
+.role-name--detetive {
+  color: var(--amber);
+}
+
+@media (max-width: 480px) {
+  .help-container {
+    padding: 1.8rem 1.2rem 1.2rem;
+    max-height: 90vh;
+  }
+
+  .help-content .help-lead {
+    font-size: 1rem;
+  }
+
+  .help-content p {
+    font-size: 0.85rem;
+  }
+
+  .help-content h3 {
+    font-size: 1rem;
+  }
+}
+
+#fechar-ajuda {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  color: var(--amber);
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2em;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+#fechar-ajuda:hover {
+  opacity: 1;
+}
+
 /* Acessibilidade */
 .demo button:focus-visible,
 .button-action:focus-visible,
-#fechar-config:focus-visible {
+#fechar-config:focus-visible,
+.btn-investigation:focus-visible,
+#fechar-ajuda:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
